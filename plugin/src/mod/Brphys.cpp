@@ -84,7 +84,7 @@ static void spawnBody(Player& pl, BlockPos pos, Block const& block) {
     CompoundTag tag;
     tag["identifier"] = "minecraft:falling_block";
     auto pp = ListTag{};
-    pp.add(FloatTag(c[0])); pp.add(FloatTag(c[1])); pp.add(FloatTag(c[2]));
+    pp.add(std::make_unique<FloatTag>(c[0])); pp.add(std::make_unique<FloatTag>(c[1])); pp.add(std::make_unique<FloatTag>(c[2]));
     tag["Pos"] = std::move(pp);
     tag["FallingBlock"] = block.mSerializationId;
     ActorUniqueID cid{};
