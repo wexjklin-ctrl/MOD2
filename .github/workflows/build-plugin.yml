@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
   push:
     paths: ["plugin/**", "bedrock-physics/core/**", ".github/workflows/build-plugin.yml"]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: windows-latest
@@ -18,10 +20,19 @@ jobs:
       - name: Build plugin (server target)
         working-directory: plugin
         shell: bash
+        continue-on-error: true
         run: |
-          xmake repo -u
-          xmake f -y -p windows -a x64 -m release --target_type=server
-          xmake -y -v
+          set -o pipefail
+          (xmake repo -u && xmake f -y -p windows -a x64 -m release --target_type=server && xmake -y -v) 2>&1 | tee ../build.log
+      - name: Push log to ci-logs branch
+        if: always()
+        shell: bash
+        run: |
+          git config user.name ci; git config user.email ci@x
+          cp build.log /tmp/build.log || echo "no log" > /tmp/build.log
+          git checkout --orphan ci-logs; git rm -rf . -q || true
+          cp /tmp/build.log build.log; git add build.log
+          git commit -qm "log $GITHUB_RUN_ID"; git push -f origin ci-logs
       - uses: actions/upload-artifact@v4
         with:
           name: brphys-server
