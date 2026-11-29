@@ -1,0 +1,30 @@
+name: build-plugin
+on:
+  workflow_dispatch:
+  push:
+    paths: ["plugin/**", "bedrock-physics/core/**", ".github/workflows/build-plugin.yml"]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build Rust core
+        working-directory: bedrock-physics/core
+        run: cargo build --release
+      - uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: latest
+      - name: Build plugin (server target)
+        working-directory: plugin
+        shell: bash
+        run: |
+          xmake repo -u
+          xmake f -y -p windows -a x64 -m release --target_type=server
+          xmake -y -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brphys-server
+          path: |
+            plugin/bin/**
+            bedrock-physics/core/target/release/bedrock_rigid.dll
