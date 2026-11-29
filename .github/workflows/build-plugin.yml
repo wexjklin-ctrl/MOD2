@@ -30,6 +30,19 @@ jobs:
         run: |
           set -o pipefail
           (xmake repo -u && xmake f -y -p windows -a x64 -m release --target_type=server && xmake -y -v) 2>&1 | tee ../build.log
+      - name: Package and release
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p dist/brphys
+          cp -r plugin/bin/brphys/* dist/brphys/
+          cp bedrock-physics/core/target/release/bedrock_rigid.dll dist/brphys/
+          find dist -type f
+          (cd dist && 7z a ../brphys-v0.3.0-test.zip brphys)
+          gh release delete v0.3.0-test -y --cleanup-tag || true
+          gh release create v0.3.0-test brphys-v0.3.0-test.zip --prerelease --title "v0.3.0-test" --notes "Прототип: удар палкой (креатив) -> физическое тело; ПКМ слизью -> захват. LeviLamina 26.60.x, Minecraft 1.26.60. Распаковать папку brphys в папку mods инстанса. Не проверено в игре."
       - name: Push log to ci-logs branch
         if: always()
         shell: bash
