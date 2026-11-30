@@ -15,6 +15,7 @@ using namespace ll::literals;
 #include "mc/world/level/chunk/LevelChunk.h"
 
 #include <atomic>
+#include <map>
 #include <filesystem>
 #include <fstream>
 #include <mutex>
@@ -51,6 +52,18 @@ LL_AUTO_TYPE_INSTANCE_HOOK(
     ChunkStateHook, ll::memory::HookPriority::Normal, LevelChunk, "?changeState@LevelChunk@@QEAAXW4ChunkState@@0@Z"_sym, void, ChunkState from, ChunkState to
 ) {
     origin(from, to);
+    {
+        static std::map<std::pair<int, int>, int> trans;
+        static std::atomic<int> calls{0};
+        std::lock_guard lk(gMtx);
+        ++trans[{(int)from, (int)to}];
+        if (++calls % 25 == 1) {
+            std::filesystem::create_directories(gDir);
+            std::ofstream t(gDir / "transitions.txt");
+            t << "calls " << calls << "\n";
+            for (auto& [k, v] : trans) t << (int)k.first << " -> " << k.second << " : " << v << "\n";
+        }
+    }
     if (to == ChunkState::Loaded) {
         int n = ++gLoaded;
         try { saveChunk(*this); } catch (...) {}
@@ -61,7 +74,11 @@ LL_AUTO_TYPE_INSTANCE_HOOK(
 bool Lodhz::load() { return true; }
 bool Lodhz::enable() {
     gDir = getSelf().getDataDir() / "lod_test";
-    getSelf().getLogger().info("lodhz v0.1.0 enabled, out: {}", gDir.string());
+    try {
+        std::filesystem::create_directories(gDir);
+        std::ofstream(gDir / "enabled.txt") << "enabled ok\n";
+    } catch (...) {}
+    getSelf().getLogger().info("lodhz v0.1.1 enabled, out: {}", gDir.string());
     return true;
 }
 bool Lodhz::disable() { return true; }
