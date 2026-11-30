@@ -76,7 +76,7 @@ static int floorDiv(int a, int b) { int q = a / b; return (a % b != 0 && ((a < 0
 static void captureChunk(LevelChunk& c) {
     ChunkPos cp   = *c.mPosition;
     int      minY = c.mMin->y, maxY = c.mMax->y;
-    int      dim  = (int)c.mDimension->getDimensionId().id;
+    int      dim  = (int)c.mDimension.getDimensionId();
     int      rx = floorDiv(cp.x, 32), rz = floorDiv(cp.z, 32);
     int      lx = cp.x - rx * 32, lz = cp.z - rz * 32;
     std::lock_guard lk(gMtx);
@@ -87,7 +87,7 @@ static void captureChunk(LevelChunk& c) {
             int wx = cp.x * 16 + x, wz = cp.z * 16 + z;
             auto start = ChunkBlockPos(BlockPos{wx, maxY - 1, wz}, (short)minY);
             auto h     = c.getAboveTopSolidBlock(start, true, true, true);
-            int  top   = (int)*h.mVal + minY; // первый свободный блок над поверхностью
+            int  top   = (int)h.mVal + minY; // первый свободный блок над поверхностью
             int  by    = top - 1;
             if (by < minY) by = minY;
             auto& b = c.getBlock(ChunkBlockPos(BlockPos{wx, by, wz}, (short)minY));
