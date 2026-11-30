@@ -24,9 +24,9 @@ static std::mutex gMtx;
 static std::filesystem::path gDir;
 
 static void saveChunk(LevelChunk& c) {
-    auto  cp   = c.mPosition;
-    auto  minY = c.mMin.y;
-    auto  maxY = c.mMax.y;
+    ChunkPos cp = *c.mPosition;
+    int minY = c.mMin->y;
+    int maxY = c.mMax->y;
     std::lock_guard lk(gMtx);
     std::filesystem::create_directories(gDir);
     std::ofstream f(gDir / ("c." + std::to_string(cp.x) + "." + std::to_string(cp.z) + ".txt"));
