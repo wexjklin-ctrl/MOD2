@@ -1,0 +1,58 @@
+name: build-lod
+on:
+  workflow_dispatch:
+  push:
+    paths: ["lod/**", ".github/workflows/build-lod.yml"]
+permissions:
+  contents: write
+env:
+  VER: lod-v0.1.0
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LLVM (latest)
+        shell: pwsh
+        run: |
+          choco upgrade llvm -y --no-progress
+          "C:\Program Files\LLVM\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+      - uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: latest
+      - name: Build server and client
+        working-directory: lod
+        shell: bash
+        continue-on-error: true
+        run: |
+          set +e
+          : > ../build.log
+          for T in client; do
+            echo "=== TARGET $T ===" >> ../build.log
+            (xmake repo -u && xmake f -c -y -p windows -a x64 -m release --target_type=$T && xmake -y -v) 2>&1 | tee -a ../build.log
+            if [ -d bin/lodhz ]; then rm -rf ../out-$T; mkdir -p ../out-$T/lodhz; cp -r bin/lodhz/* ../out-$T/lodhz/; echo "OK $T" >> ../build.log; fi
+            rm -rf bin build
+          done
+      - name: Release
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          FILES=""
+          for T in client; do
+            if [ -d out-$T ]; then (cd out-$T && 7z a ../lodhz-$VER-$T.zip lodhz) && FILES="$FILES lodhz-$VER-$T.zip"; fi
+          done
+          echo "files: $FILES"
+          [ -n "$FILES" ] || exit 0
+          gh release delete $VER -y --cleanup-tag || true
+          gh release create $VER $FILES --prerelease --title "$VER" --notes "Распаковать папку lodhz в mods инстанса. LeviLamina 26.60.x. Для одиночной игры: файл -client. Не проверено в игре."
+      - name: Push log to ci-logs branch
+        if: always()
+        shell: bash
+        run: |
+          git config user.name ci; git config user.email ci@x
+          cp build.log /tmp/build.log || echo "no log" > /tmp/build.log
+          git checkout --orphan ci-logs; git rm -rf . -q || true
+          cp /tmp/build.log build.log; git add build.log
+          git commit -qm "log $GITHUB_RUN_ID"; git push -f origin ci-logs

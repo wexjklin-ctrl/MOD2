@@ -1,0 +1,70 @@
+// lodhz v0.1.0 (этап 1, разведка): ловим загрузку чанков на клиенте и сохраняем упрощённые колонки (высота + верхний блок).
+#include "mod/Lodhz.h"
+
+#include "ll/api/memory/Hook.h"
+#include "ll/api/mod/RegisterHelper.h"
+
+#include "mc/deps/core/math/Vec3.h"
+#include "mc/world/level/BlockPos.h"
+#include "mc/world/level/ChunkBlockPos.h"
+#include "mc/world/level/ChunkPos.h"
+#include "mc/world/level/block/Block.h"
+#include "mc/world/level/chunk/ChunkState.h"
+#include "mc/world/level/chunk/LevelChunk.h"
+
+#include <atomic>
+#include <filesystem>
+#include <fstream>
+#include <mutex>
+
+namespace lodhz {
+
+static std::atomic<int> gLoaded{0};
+static std::mutex gMtx;
+static std::filesystem::path gDir;
+
+static void saveChunk(LevelChunk& c) {
+    auto  cp   = c.mPosition;
+    auto  minY = c.mMin.y;
+    auto  maxY = c.mMax.y;
+    std::lock_guard lk(gMtx);
+    std::filesystem::create_directories(gDir);
+    std::ofstream f(gDir / ("c." + std::to_string(cp.x) + "." + std::to_string(cp.z) + ".txt"));
+    f << "minY " << minY << " maxY " << maxY << "\n";
+    for (int z = 0; z < 16; z += 4) {
+        for (int x = 0; x < 16; x += 4) {
+            int  wx = cp.x * 16 + x, wz = cp.z * 16 + z;
+            int  top = minY;
+            std::string name = "air";
+            for (int y = maxY - 1; y >= minY; --y) {
+                auto& b = c.getBlock(ChunkBlockPos(BlockPos{wx, y, wz}, (short)minY));
+                if (!b.isAir()) { top = y; name = b.getTypeName(); break; }
+            }
+            f << x << " " << z << " " << top << " " << name << "\n";
+        }
+    }
+}
+
+LL_AUTO_TYPE_INSTANCE_HOOK(
+    ChunkStateHook, ll::memory::HookPriority::Normal, LevelChunk, &LevelChunk::changeState, void, ChunkState from, ChunkState to
+) {
+    origin(from, to);
+    if (to == ChunkState::Loaded) {
+        int n = ++gLoaded;
+        try { saveChunk(*this); } catch (...) {}
+        if (n % 50 == 1) lodhz::Lodhz::getInstance().getSelf().getLogger().info("chunks loaded seen: {}", n);
+    }
+}
+
+bool Lodhz::load() { return true; }
+bool Lodhz::enable() {
+    gDir = getSelf().getDataDir() / "lod_test";
+    ChunkStateHook::hook();
+    getSelf().getLogger().info("lodhz v0.1.0 enabled, out: {}", gDir.string());
+    return true;
+}
+bool Lodhz::disable() { ChunkStateHook::unhook(); return true; }
+Lodhz& Lodhz::getInstance() { static Lodhz i; return i; }
+} // namespace lodhz
+
+LL_REGISTER_MOD(lodhz::Lodhz, lodhz::Lodhz::getInstance());
