@@ -2,6 +2,8 @@
 #include "mod/Lodhz.h"
 
 #include "ll/api/memory/Hook.h"
+#include "ll/api/memory/Symbol.h"
+using namespace ll::literals;
 #include "ll/api/mod/RegisterHelper.h"
 
 #include "mc/deps/core/math/Vec3.h"
@@ -46,7 +48,7 @@ static void saveChunk(LevelChunk& c) {
 }
 
 LL_AUTO_TYPE_INSTANCE_HOOK(
-    ChunkStateHook, ll::memory::HookPriority::Normal, LevelChunk, "?changeState@LevelChunk@@QEAAXW4ChunkState@@0@Z", void, ChunkState from, ChunkState to
+    ChunkStateHook, ll::memory::HookPriority::Normal, LevelChunk, "?changeState@LevelChunk@@QEAAXW4ChunkState@@0@Z"_sym, void, ChunkState from, ChunkState to
 ) {
     origin(from, to);
     if (to == ChunkState::Loaded) {
