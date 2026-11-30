@@ -1,0 +1,106 @@
+=== TARGET client ===
+updating repositories .. [0m[38;5;2mok[0m
+[0m[38;5;3;1mDetecting Visual Studio environment (cached); run `xmake global --clean` first if vs updated.[0m
+[0mchecking for Microsoft C/C++ Compiler (x64) ... [38;5;2;1mok[0m
+[0mchecking for Microsoft Visual Studio (x64) version ... [38;5;2;1m2026[0m
+[0m[38;5;3m  => [0mdownload https://github.com/microsoft/GSL/archive/refs/tags/v4.2.0.tar.gz .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0mclone https://github.com/martinmoene/expected-lite.git v0.8.0 .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0mdownload https://github.com/fmtlib/fmt/releases/download/11.2.0/fmt-11.2.0.zip .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0mdownload https://github.com/skypjack/entt/archive/refs/tags/v4.0.0.tar.gz .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0minstall expected-lite v0.8.0 .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0mdownload https://github.com/xmake-mirror/build-artifacts/releases/download/glm-1.0.1/windows-x64-vc14.40.33807-18615f0387cd4e2ab2e9ea9965afc784.7z .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0minstall glm 1.0.1 [2m(precompiled)[0m .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0mdownload https://github.com/xmake-mirror/build-artifacts/releases/download/snappy-1.2.2/windows-x64-vc14.43.34808-b3244272357b4994abb43dc0aa939d28.7z .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0minstall snappy 1.2.2 [2m(precompiled)[0m .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0mdownload https://github.com/xmake-mirror/build-artifacts/releases/download/leveldb-1.23/windows-x64-vc14.44.35207-2532d000dc9d47cbb618c80ba0e6d806.7z .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0minstall leveldb 1.23 [2m(precompiled)[0m .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0mdownload https://github.com/Neargye/magic_enum/archive/refs/tags/v0.9.7.tar.gz .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0minstall gsl v4.2.0 .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0mdownload https://github.com/nlohmann/json/archive/refs/tags/v3.12.0.tar.gz .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0minstall magic_enum v0.9.7 .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0minstall entt v4.0.0 .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0minstall fmt 11.2.0 .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0mdownload https://github.com/Tencent/rapidjson/archive/refs/tags/2025.02.05.zip .. [38;5;1;1mfailed[0m
+[0m[38;5;3m  => [0minstall nlohmann_json v3.12.0 .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0mdownload https://github.com/foonathan/debug_assert/archive/refs/tags/v1.3.4.tar.gz .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0mclone https://github.com/imneme/pcg-cpp.git v1.0.0 .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0minstall pcg_cpp v1.0.0 .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0mclone https://github.com/LiteLDev/SymbolProvider.git v1.3.0 .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0mclone https://github.com/Tencent/rapidjson.git 2025.02.05 .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0mclone https://github.com/boostorg/pfr.git 2.1.1 .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0minstall pfr 2.1.1 .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0minstall debug_assert v1.3.4 .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0mdownload https://github.com/greg7mdp/parallel-hashmap/archive/refs/tags/v2.0.0.tar.gz .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0mdownload https://github.com/foonathan/type_safe/archive/refs/tags/v0.2.4.tar.gz .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0minstall rapidjson 2025.02.05 .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0minstall parallel-hashmap v2.0.0 .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0minstall symbolprovider v1.3.0 .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0minstall type_safe v0.2.4 .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0mdownload https://github.com/LiteLDev/prelink-release/releases/download/v0.8.8/prelink-v0.8.8-windows-x64.zip .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0minstall prelink v0.8.8 .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0mdownload https://github.com/cameron314/concurrentqueue/archive/refs/tags/v1.0.4.tar.gz .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0mclone https://github.com/LiteLDev/LeviBuildScript.git 0.6.2 .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0minstall levibuildscript 0.6.2 .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0mclone https://github.com/nothings/stb.git 2025.03.14 .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0mdownload https://github.com/LiteLDev/bedrock-runtime-data/releases/download/v26.60.5-client.18/bedrock-runtime-data-v26.60.5-client.18-windows-x64.zip .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0minstall bedrockdata v26.60.5-client.18 .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0minstall stb 2025.03.14 .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0minstall concurrentqueue v1.0.4 .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0mclone https://github.com/LiteLDev/LeviLamina.git 26.60.10 .. [38;5;2;1mok[0m
+[0m[38;5;3m  => [0minstall levilamina 26.60.10 .. [38;5;2;1mok[0m
+[0mchecking for LLVM Clang C/C++ Compiler (x64) ... [38;5;2;1mok[0m
+[0mchecking for Microsoft Visual Studio (x64) version ... [38;5;2;1m2026[0m
+[0mchecking for clang-cl ... [38;5;2;1mC:\Program Files\LLVM\bin\clang-cl[0m
+[0m[2mchecking for the c++ compiler (cxx) ... [38;5;2;1mclang-cl[0m
+[0mchecking for C:\Program Files\LLVM\bin\clang-cl ... [38;5;2;1mc:\program files\llvm\bin\clang-cl.exe[0m
+[0m[2mchecking for flags (-FS -Fd) ... [38;5;2;1mok[0m
+[0m[2mchecking for flags (-O2) ... [38;5;2;1mok[0m
+[0m[2mchecking for flags (-std:c++20) ... [38;5;2;1mok[0m
+[0m[2mchecking for flags (cl_external_includedir) ... [38;5;2;1mok[0m
+[0m[2mchecking for flags (/utf-8) ... [38;5;2;1mok[0m
+[0m[2mchecking for flags (/EHa) ... [38;5;2;1mok[0m
+[0m[2mchecking for flags (/utf-8) ... [38;5;2;1mok[0m
+[0m[2mchecking for flags (/W4) ... [38;5;2;1mok[0m
+[0m[2mchecking for flags (/w44265) ... [38;5;2;1mok[0m
+[0m[2mchecking for flags (/w44289) ... [38;5;2;1mok[0m
+[0m[2mchecking for flags (/w44296) ... [38;5;2;1mok[0m
+[0m[2mchecking for flags (/w45263) ... [38;5;2;1mok[0m
+[0m[2mchecking for flags (/w44738) ... [38;5;2;1mok[0m
+[0m[2mchecking for the c++ compiler (cxx) ... [38;5;2;1mclang-cl[0m
+[0m[2mchecking for flags (/w45204) ... [38;5;2;1mok[0m
+[0m[2mchecking for flags (/EHs) ... [38;5;2;1mok[0m
+[0m[2mchecking for flags (-Wno-microsoft-cast) ... [38;5;2;1mok[0m
+[0m[2mchecking for flags (-Wno-invalid-offsetof) ... [38;5;2;1mok[0m
+[0m[2mchecking for flags (-Wno-c++2b-extensions) ... [38;5;2;1mok[0m
+[0m[2mchecking for flags (-Wno-microsoft-include) ... [38;5;2;1mok[0m
+[0m[2mchecking for flags (-Wno-overloaded-virtual) ... [38;5;2;1mok[0m
+[0m[2mchecking for flags (-Wno-ignored-qualifiers) ... [38;5;2;1mok[0m
+[0m[2mchecking for flags (-Wno-missing-field-initializers) ... [38;5;2;1mok[0m
+[0m[2mchecking for flags (-Wno-potentially-evaluated-expression) ... [38;5;2;1mok[0m
+[0m[2mchecking for flags (-Wno-pragma-system-header-outside-header) ... [38;5;2;1mok[0m
+[0m[2mchecking for flags (-DNDEBUG) ... [38;5;2;1mok[0m
+[0m[38;5;2;1m[ 11%]:[0m [2m[38;5;5;1m<lodhz>[0m compiling.release src\mod\Lodhz.cpp[0m
+"C:\\Program Files\\LLVM\\bin\\clang-cl" -c -Qunused-arguments --target=x86_64-pc-windows-msvc -MD -Zi -FS -Fdbuild\windows\x64\release\compile.lodhz.pdb -O2 -std:c++20 -Isrc -DNOMINMAX -DUNICODE -D_HAS_CXX23=1 -DENTT_PACKED_PAGE=128 -DENTT_SPARSE_PAGE=4096 -DENTT_NO_MIXIN -DLL_PLAT_C -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\l\levilamina\26.60.10\86275d9e15894fdfa82a9cb11dd493fe\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\e\entt\v4.0.0\0d58f676872d486790799bfc6f016197\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\e\expected-lite\v0.8.0\36ca3aab48a04473a0b2d34e01875b34\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\f\fmt\11.2.0\ee1902dd7cff4195a287949f80dbce70\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\g\gsl\v4.2.0\cdcbe579518f475dbbe3954d5b394a71\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\g\glm\1.0.1\18615f0387cd4e2ab2e9ea9965afc784\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\l\leveldb\1.23\2532d000dc9d47cbb618c80ba0e6d806\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\s\snappy\1.2.2\b3244272357b4994abb43dc0aa939d28\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\m\magic_enum\v0.9.7\03e2990032db4ea08102d17ff8a57da7\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\m\magic_enum\v0.9.7\03e2990032db4ea08102d17ff8a57da7\include\magic_enum -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\n\nlohmann_json\v3.12.0\ab8414047c424750bdc9d7a0ff7afdde\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\r\rapidjson\2025.02.05\5aec2755925a45d9974d95d2cb7038b1\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\t\type_safe\v0.2.4\4b33a9a5c8154bd58b7d4007150f50b7\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\d\debug_assert\v1.3.4\e3515434506a445792c1c83600bcf899\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\p\pcg_cpp\v1.0.0\6c550fbfc1bb49fbbed872829f6090b0\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\p\pfr\2.1.1\45e5102591a649fda279e67eaf92482a\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\p\parallel-hashmap\v2.0.0\01789a062bfd4c27ba236d537d9ff7c9\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\c\concurrentqueue\v1.0.4\0cd923cdfb6a4256954a994422b17de9\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\c\concurrentqueue\v1.0.4\0cd923cdfb6a4256954a994422b17de9\include\concurrentqueue\moodycamel -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\s\stb\2025.03.14\5add428b704648039c039d4d74bed865\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\s\stb\2025.03.14\5add428b704648039c039d4d74bed865\include\stb /EHa /utf-8 /W4 /w44265 /w44289 /w44296 /w45263 /w44738 /w45204 /EHs -Wno-microsoft-cast -Wno-invalid-offsetof -Wno-c++2b-extensions -Wno-microsoft-include -Wno-overloaded-virtual -Wno-ignored-qualifiers -Wno-missing-field-initializers -Wno-potentially-evaluated-expression -Wno-pragma-system-header-outside-header -DNDEBUG -Fobuild\.objs\lodhz\windows\x64\release\src\mod\Lodhz.cpp.obj src\mod\Lodhz.cpp
+[0m[2mchecking for flags (clang_mmd) ... [38;5;2;1mok[0m
+[0m[38;5;2;1m[ 11%]:[0m [2m[38;5;5;1m<lodhz>[0m compiling.release src\mod\MemoryOperators.cpp[0m
+"C:\\Program Files\\LLVM\\bin\\clang-cl" -c -Qunused-arguments --target=x86_64-pc-windows-msvc -MD -Zi -FS -Fdbuild\windows\x64\release\compile.lodhz.pdb -O2 -std:c++20 -Isrc -DNOMINMAX -DUNICODE -D_HAS_CXX23=1 -DENTT_PACKED_PAGE=128 -DENTT_SPARSE_PAGE=4096 -DENTT_NO_MIXIN -DLL_PLAT_C -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\l\levilamina\26.60.10\86275d9e15894fdfa82a9cb11dd493fe\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\e\entt\v4.0.0\0d58f676872d486790799bfc6f016197\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\e\expected-lite\v0.8.0\36ca3aab48a04473a0b2d34e01875b34\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\f\fmt\11.2.0\ee1902dd7cff4195a287949f80dbce70\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\g\gsl\v4.2.0\cdcbe579518f475dbbe3954d5b394a71\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\g\glm\1.0.1\18615f0387cd4e2ab2e9ea9965afc784\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\l\leveldb\1.23\2532d000dc9d47cbb618c80ba0e6d806\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\s\snappy\1.2.2\b3244272357b4994abb43dc0aa939d28\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\m\magic_enum\v0.9.7\03e2990032db4ea08102d17ff8a57da7\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\m\magic_enum\v0.9.7\03e2990032db4ea08102d17ff8a57da7\include\magic_enum -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\n\nlohmann_json\v3.12.0\ab8414047c424750bdc9d7a0ff7afdde\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\r\rapidjson\2025.02.05\5aec2755925a45d9974d95d2cb7038b1\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\t\type_safe\v0.2.4\4b33a9a5c8154bd58b7d4007150f50b7\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\d\debug_assert\v1.3.4\e3515434506a445792c1c83600bcf899\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\p\pcg_cpp\v1.0.0\6c550fbfc1bb49fbbed872829f6090b0\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\p\pfr\2.1.1\45e5102591a649fda279e67eaf92482a\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\p\parallel-hashmap\v2.0.0\01789a062bfd4c27ba236d537d9ff7c9\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\c\concurrentqueue\v1.0.4\0cd923cdfb6a4256954a994422b17de9\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\c\concurrentqueue\v1.0.4\0cd923cdfb6a4256954a994422b17de9\include\concurrentqueue\moodycamel -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\s\stb\2025.03.14\5add428b704648039c039d4d74bed865\include -external:W0 -external:IC:\Users\runneradmin\AppData\Local\.xmake\packages\s\stb\2025.03.14\5add428b704648039c039d4d74bed865\include\stb /EHa /utf-8 /W4 /w44265 /w44289 /w44296 /w45263 /w44738 /w45204 /EHs -Wno-microsoft-cast -Wno-invalid-offsetof -Wno-c++2b-extensions -Wno-microsoft-include -Wno-overloaded-virtual -Wno-ignored-qualifiers -Wno-missing-field-initializers -Wno-potentially-evaluated-expression -Wno-pragma-system-header-outside-header -DNDEBUG -Fobuild\.objs\lodhz\windows\x64\release\src\mod\MemoryOperators.cpp.obj src\mod\MemoryOperators.cpp
+Running prelink...
+[Prelink]: Generating bedrock_runtime_api.lib...
+[Prelink]: Processing archive: C:\Users\runneradmin\AppData\Local\.xmake\packages\l\levilamina\26.60.10\86275d9e15894fdfa82a9cb11dd493fe\lib\LeviLamina.lib
+[Prelink]: Processing archive: C:\Users\runneradmin\AppData\Local\.xmake\packages\f\fmt\11.2.0\ee1902dd7cff4195a287949f80dbce70\lib\fmt.lib
+[Prelink]: Processing archive: C:\Users\runneradmin\AppData\Local\.xmake\packages\l\leveldb\1.23\2532d000dc9d47cbb618c80ba0e6d806\lib\leveldb.lib
+[Prelink]: Processing archive: C:\Users\runneradmin\AppData\Local\.xmake\packages\s\snappy\1.2.2\b3244272357b4994abb43dc0aa939d28\lib\snappy.lib
+[Prelink]: Processing archive: C:\Users\runneradmin\AppData\Local\.xmake\packages\s\symbolprovider\v1.3.0\8ef9d781a7854895b90a561f7f9be0ea\lib\SymbolProvider.lib
+[Prelink]: Done.
+[0mchecking for link.exe ... [38;5;2;1mC:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX64\x64\link.exe[0m
+[0m[2mchecking for the shared library linker (sh) ... [38;5;2;1mlink.exe[0m
+[0mchecking for C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\HostX64\x64\link.exe ... [38;5;2;1mc:\program files\microsoft visual studio\18\enterprise\vc\tools\msvc\14.52.37025\bin\hostx64\x64\link.exe[0m
+[0m[2mchecking for flags (/DELAYLOAD:bedrock_runtime.dll) ... [38;5;2;1mok[0m
+[0m[38;5;2;1m[ 47%]:[0m [2m[38;5;5;1m<lodhz>[0m [38;5;5;1mlinking.release lodhz.dll[0m
+"C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\link.exe" -dll -nologo -machine:x64 -libpath:build\.prelink\lib -libpath:C:\Users\runneradmin\AppData\Local\.xmake\packages\l\levilamina\26.60.10\86275d9e15894fdfa82a9cb11dd493fe\lib -libpath:C:\Users\runneradmin\AppData\Local\.xmake\packages\f\fmt\11.2.0\ee1902dd7cff4195a287949f80dbce70\lib -libpath:C:\Users\runneradmin\AppData\Local\.xmake\packages\l\leveldb\1.23\2532d000dc9d47cbb618c80ba0e6d806\lib -libpath:C:\Users\runneradmin\AppData\Local\.xmake\packages\s\snappy\1.2.2\b3244272357b4994abb43dc0aa939d28\lib -libpath:C:\Users\runneradmin\AppData\Local\.xmake\packages\s\symbolprovider\v1.3.0\8ef9d781a7854895b90a561f7f9be0ea\lib /opt:ref /opt:icf -debug -pdb:build\windows\x64\release\lodhz.pdb bedrock_runtime_api.lib LeviLamina.lib fmt.lib leveldb.lib snappy.lib SymbolProvider.lib /DELAYLOAD:bedrock_runtime.dll -out:build\windows\x64\release\lodhz.dll build\.objs\lodhz\windows\x64\release\src\mod\Lodhz.cpp.obj build\.objs\lodhz\windows\x64\release\src\mod\MemoryOperators.cpp.obj /implib:build\windows\x64\release\lodhz.lib
+Failed to parse version tag, using 0.0.0
+[0m[1;38;5;2m[Mod Packer]: [0mmod already generated to D:\a\MOD2\MOD2\lod\bin\lodhz[0m
+[0mchecking for clang-cl ... [38;5;2;1mC:\Program Files\LLVM\bin\clang-cl[0m
+[0m[2mchecking for the c compiler (cc) ... [38;5;2;1mclang-cl[0m
+[0m[38;5;2;1m[100%]:[0m [2m[38;5;2;1mbuild ok, spent 12.703s[0m
+OK client
