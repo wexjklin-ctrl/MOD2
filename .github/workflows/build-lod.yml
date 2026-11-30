@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 env:
-  VER: lod-v0.1.2
+  VER: lod-v0.2.0
 jobs:
   build:
     runs-on: windows-latest
