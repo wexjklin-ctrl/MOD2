@@ -16,6 +16,7 @@ using namespace ll::literals;
 
 #include <atomic>
 #include <map>
+#include <set>
 #include <filesystem>
 #include <fstream>
 #include <mutex>
@@ -71,6 +72,51 @@ LL_AUTO_TYPE_INSTANCE_HOOK(
     }
 }
 
+
+// ---- разведка: какие вызовы реально происходят на клиенте ----
+static void writeTrans(int from, int to, char const* tag) {
+    static std::map<std::string, int> trans;
+    static std::atomic<int> calls{0};
+    std::lock_guard lk(gMtx);
+    ++trans[std::string(tag) + " " + std::to_string(from) + "->" + std::to_string(to)];
+    if (++calls % 25 == 1) {
+        std::filesystem::create_directories(gDir);
+        std::ofstream t(gDir / "transitions.txt");
+        t << "calls " << calls << "\n";
+        for (auto& [k, v] : trans) t << k << " : " << v << "\n";
+    }
+}
+
+LL_AUTO_TYPE_INSTANCE_HOOK(
+    TryChangeHook, ll::memory::HookPriority::Normal, LevelChunk, &LevelChunk::tryChangeState, bool, ChunkState from, ChunkState to
+) {
+    bool r = origin(from, to);
+    writeTrans((int)from, (int)to, r ? "try-ok" : "try-fail");
+    return r;
+}
+
+LL_AUTO_TYPE_INSTANCE_HOOK(
+    GetBlockProbe, ll::memory::HookPriority::Normal, LevelChunk, &LevelChunk::getBlock, Block const&, ChunkBlockPos const& pos
+) {
+    static std::atomic<uint64_t> n{0};
+    static std::set<std::pair<int, int>> seen;
+    uint64_t k = ++n;
+    if ((k & 0x3FFF) == 1) {
+        if (gMtx.try_lock()) {
+            ChunkPos cp = *this->mPosition;
+            seen.insert({cp.x, cp.z});
+            try {
+                std::filesystem::create_directories(gDir);
+                std::ofstream t(gDir / "probe_getblock.txt");
+                t << "getBlock calls " << k << " distinct chunks sampled " << seen.size() << "\n";
+                for (auto& c : seen) t << c.first << " " << c.second << "\n";
+            } catch (...) {}
+            gMtx.unlock();
+        }
+    }
+    return origin(pos);
+}
+
 bool Lodhz::load() { return true; }
 bool Lodhz::enable() {
     gDir = getSelf().getDataDir() / "lod_test";
@@ -78,7 +124,7 @@ bool Lodhz::enable() {
         std::filesystem::create_directories(gDir);
         std::ofstream(gDir / "enabled.txt") << "enabled ok\n";
     } catch (...) {}
-    getSelf().getLogger().info("lodhz v0.1.1 enabled, out: {}", gDir.string());
+    getSelf().getLogger().info("lodhz v0.1.2 enabled, out: {}", gDir.string());
     return true;
 }
 bool Lodhz::disable() { return true; }
