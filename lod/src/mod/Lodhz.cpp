@@ -46,7 +46,7 @@ static void saveChunk(LevelChunk& c) {
 }
 
 LL_AUTO_TYPE_INSTANCE_HOOK(
-    ChunkStateHook, ll::memory::HookPriority::Normal, LevelChunk, &LevelChunk::changeState, void, ChunkState from, ChunkState to
+    ChunkStateHook, ll::memory::HookPriority::Normal, LevelChunk, "?changeState@LevelChunk@@QEAAXW4ChunkState@@0@Z", void, ChunkState from, ChunkState to
 ) {
     origin(from, to);
     if (to == ChunkState::Loaded) {
@@ -59,11 +59,10 @@ LL_AUTO_TYPE_INSTANCE_HOOK(
 bool Lodhz::load() { return true; }
 bool Lodhz::enable() {
     gDir = getSelf().getDataDir() / "lod_test";
-    ChunkStateHook::hook();
     getSelf().getLogger().info("lodhz v0.1.0 enabled, out: {}", gDir.string());
     return true;
 }
-bool Lodhz::disable() { ChunkStateHook::unhook(); return true; }
+bool Lodhz::disable() { return true; }
 Lodhz& Lodhz::getInstance() { static Lodhz i; return i; }
 } // namespace lodhz
 
